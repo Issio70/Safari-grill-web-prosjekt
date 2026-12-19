@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Intern side: skal ikke dukke opp i Google -->
+  <meta name="robots" content="noindex">
+  <title>Reservasjoner (intern) – Safari Grill</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/hovedmeny.js" defer></script>
+  <script src="js/kurv-hjelp.js"></script>
+</head>
+<body>
+
+  
+<a class="hoppelenke" href="#hovedinnhold">Hopp til hovedinnhold</a>
+
+<!-- ===== TOPPFELT - intern side for ansatte ==================== -->
+<header class="toppfelt">
+  <div class="beholder toppfelt__innhold">
+
+    <a class="logo" href="home.html">Safari <span>Grill</span></a>
+
+    <button class="menyknapp" type="button"
+            aria-expanded="false" aria-controls="hovedmeny">
+      <span class="menyknapp__strek" aria-hidden="true"></span>
+      Meny
+    </button>
+
+    <nav class="hovedmeny" id="hovedmeny" aria-label="Intern meny">
+      <ul>
+        <li><a href="intern-reservasjoner.html" aria-current="page">Reservasjoner</a></li>
+        <li><a href="home.html">Til nettsiden</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+  <main id="hovedinnhold" class="reservasjon intern">
+    <h1>Reservasjoner</h1>
+
+    <p class="intern-merknad">
+      Intern side for ansatte. I denne prototypen hentes reservasjonene fra nettleseren (localStorage),
+      så du ser bare bestillinger som er gjort på denne maskinen. En ekte løsning trenger innlogging og en database.
+    </p>
+
+    <div class="felt">
+      <label for="filter">Vis</label>
+      <select id="filter">
+        <option value="kommende">Kommende reservasjoner</option>
+        <option value="idag">Bare i dag</option>
+        <option value="alle">Alle, også tidligere</option>
+      </select>
+    </div>
+
+    <!-- aria-live gjør at skjermleseren leser opp når antallet endres -->
+    <p id="status" aria-live="polite"></p>
+
+    <div class="tabell-ramme">
+      <table id="tabell">
+        <caption class="skjult">Oversikt over reservasjoner, sortert etter dato og tid</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dato</th>
+            <th scope="col">Tid</th>
+            <th scope="col">Antall</th>
+            <th scope="col">Navn</th>
+            <th scope="col">Kontakt</th>
+            <th scope="col">Kommentar</th>
+            <th scope="col">Ref.</th>
+            <th scope="col"><span class="skjult">Handling</span></th>
+          </tr>
+        </thead>
+        <tbody id="rader"></tbody>
+      </table>
+    </div>
+
+    <button type="button" id="tom-alle" class="knapp knapp-fare knapp-liten">Slett alle reservasjoner (testdata)</button>
+  </main>
+
+  <!-- ===== BUNNFELT - identisk på alle sider ===================== -->
+<footer class="bunnfelt">
+  <div class="beholder">
+
+    <div class="bunnfelt__rutenett">
+
+      <section>
+        <h2>Safari Grill Restaurant</h2>
+        <p>
+          Afrikansk grillmat i Oslo. Spis hos oss, bestill takeaway
+          til henting, eller reserver bord.
+        </p>
+      </section>
+
+      <section>
+        <h2>Kontakt</h2>
+        <ul>
+          <li>Motzfeldts gate 7<br>0187 Oslo</li>
+          <li><a href="tel:+4798565465">985 65 465</a></li>
+          <li><a href="mailto:safarigrillrestaurant@gmail.com">safarigrillrestaurant@gmail.com</a></li>
+          <li>
+            <a href="https://www.instagram.com/safarirestaurant.oslo/"
+               rel="noopener">@safarirestaurant.oslo</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="apningstider-bunn">Åpningstider</h2>
+        <table class="apningstider" aria-labelledby="apningstider-bunn">
+          <tbody>
+            <tr><th scope="row">Mandag–fredag</th> <td>15.00–22.00</td></tr>
+            <tr><th scope="row">Lørdag–søndag</th> <td>13.00–23.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <p class="bunnfelt__bunn">
+      © 2026 Safari Grill Restaurant.
+      Nettstedet er utviklet som studentprosjekt i WEB1100 ved
+      Universitetet i Sørøst-Norge. Ingen bestillinger eller betalinger er ekte.
+    </p>
+
+  </div>
+</footer>
+
+  <script>
+    const LAGRING_ALLE = "safariReservasjoner";
+    const rader = document.getElementById("rader");
+    const filter = document.getElementById("filter");
+    const status = document.getElementById("status");
+    const tabell = document.getElementById("tabell");
+
+    function hentAlle() {
+      try {
+        return JSON.parse(localStorage.getItem(LAGRING_ALLE)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function lagreAlle(liste) {
+      try {
+        localStorage.setItem(LAGRING_ALLE, JSON.stringify(liste));
+      } catch (e) {
+        alert("Kunne ikke lagre endringen.");
+      }
+    }
+
+    function datoIDag() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function penDato(datoTekst) {
+      return new Date(datoTekst + "T12:00:00").toLocaleDateString("nb-NO", {
+        weekday: "short", day: "numeric", month: "short"
+      });
+    }
+
+    // Lager en celle med tekst (textContent er trygt mot kode i brukerens tekst)
+    function celle(tekst) {
+      const td = document.createElement("td");
+      td.textContent = tekst;
+      return td;
+    }
+
+    function visTabell() {
+      const iDag = datoIDag();
+
+      // Filtrer etter valget i nedtrekkslisten
+      let liste = hentAlle().filter(function (r) {
+        if (filter.value === "idag") return r.dato === iDag;
+        if (filter.value === "kommende") return r.dato >= iDag;
+        return true;
+      });
+
+      // Sorter: tidligste dato og tid først
+      liste.sort(function (a, b) {
+        return (a.dato + a.tid).localeCompare(b.dato + b.tid);
+      });
+
+      rader.innerHTML = "";
+
+      liste.forEach(function (r) {
+        const tr = document.createElement("tr");
+        tr.appendChild(celle(penDato(r.dato)));
+        tr.appendChild(celle(r.tid));
+        tr.appendChild(celle(r.antall));
+        tr.appendChild(celle(r.navn));
+        tr.appendChild(celle(r.telefon + " / " + r.epost));
+        tr.appendChild(celle(r.kommentar || "–"));
+        tr.appendChild(celle(r.referanse));
+
+        const knappCelle = document.createElement("td");
+        const knapp = document.createElement("button");
+        knapp.type = "button";
+        knapp.className = "knapp knapp-sekundar knapp-liten";
+        knapp.textContent = "Avbestill";
+        // Skjermleseren får vite hvilken reservasjon knappen gjelder
+        knapp.setAttribute("aria-label", "Avbestill reservasjon for " + r.navn + ", " + penDato(r.dato) + " kl. " + r.tid);
+        knapp.addEventListener("click", function () {
+          if (confirm("Avbestille reservasjonen for " + r.navn + "?")) {
+            const ny = hentAlle().filter(function (x) { return x.referanse !== r.referanse; });
+            lagreAlle(ny);
+            visTabell();
+            status.textContent = "Reservasjonen for " + r.navn + " er avbestilt. " + status.textContent;
+          }
+        });
+        knappCelle.appendChild(knapp);
+        tr.appendChild(knappCelle);
+
+        rader.appendChild(tr);
+      });
+
+      // Antall gjester totalt i listen
+      const gjester = liste.reduce(function (sum, r) { return sum + Number(r.antall); }, 0);
+
+      if (liste.length === 0) {
+        tabell.hidden = true;
+        status.textContent = "Ingen reservasjoner å vise.";
+      } else {
+        tabell.hidden = false;
+        status.textContent = liste.length + (liste.length === 1 ? " reservasjon, " : " reservasjoner, ") + gjester + (gjester === 1 ? " gjest" : " gjester") + " totalt.";
+      }
+    }
+
+    filter.addEventListener("change", visTabell);
+
+    document.getElementById("tom-alle").addEventListener("click", function () {
+      if (confirm("Slette ALLE reservasjoner? Dette kan ikke angres.")) {
+        lagreAlle([]);
+        visTabell();
+      }
+    });
+
+    visTabell();
+  </script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Meny – Safari Grill Restaurant</title>
+  <meta name="description" content="Se hele menyen til Safari Grill Restaurant i Oslo, med priser og allergener på hver rett.">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/hovedmeny.js" defer></script>
+  <script src="js/kurv-hjelp.js"></script>
+</head>
+
+<body>
+
+<!-- Serigne bygget denne fila med verktoy/bygg_menysider.py, men skriptet
+     var ikke med i leveringen. Ved sammenslåingen er fila endret for hånd:
+     bildestier, sambusa-bildet, lenken til kurven og legg-i-kurv.js. -->
+
+<a class="hoppelenke" href="#hovedinnhold">Hopp til hovedinnhold</a>
+
+
+<!-- ===== TOPPFELT - identisk på alle sider ===================== -->
+<header class="toppfelt">
+  <div class="beholder toppfelt__innhold">
+
+    <a class="logo" href="home.html">Safari <span>Grill</span></a>
+
+    <button class="menyknapp" type="button"
+            aria-expanded="false" aria-controls="hovedmeny">
+      <span class="menyknapp__strek" aria-hidden="true"></span>
+      Meny
+    </button>
+
+    <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="home.html">Forside</a></li>
+        <li><a href="meny.html" aria-current="page">Meny</a></li>
+        <li><a href="reservasjon.html">Bestill bord</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li>
+          <a class="kurv" href="kurv.html">
+            Kurv
+            <span class="kurv__antall" id="kurvteller">0</span>
+            <span class="kun-skjermleser">varer i handlekurven</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+
+<!-- ===== HOVEDINNHOLD ========================================== -->
+<main id="hovedinnhold">
+  <div class="beholder">
+
+    <h1 class="sidetittel">Meny</h1>
+    <p class="ingress">Her er alt vi serverer. Allergener står på hver rett. Har du spørsmål om innholdet, spør oss gjerne når du bestiller.</p>
+
+    <div class="menyoppsett">
+
+    <nav class="kategorimeny" aria-label="Menykategorier">
+      <h2 class="kun-skjermleser">Kategorier</h2>
+      <ul>
+        <li><a href="#populaere">Populære retter</a></li>
+        <li><a href="#forretter">Forretter</a></li>
+        <li><a href="#grillretter">Grillretter</a></li>
+        <li><a href="#gryter">Gryter</a></li>
+        <li><a href="#tilbehor">Tilbehør</a></li>
+        <li><a href="#barnemeny">Barnemeny</a></li>
+        <li><a href="#drikke">Drikke</a></li>
+      </ul>
+    </nav>
+
+      <div class="menyinnhold">
+
+      <section class="kategori" aria-labelledby="overskrift-populaere">
+        <span class="anker" id="populaere"></span>
+        <h2 class="seksjonstittel seksjonstittel--stor" id="overskrift-populaere">Vår Populære Meny</h2>
+        <div class="retter">
+          <article class="rett rett--populaer">
+            <img class="rett__bilde" src="bilder/nyama-choma.jpg" alt="Grillet lammekjøtt og grønnsaksspyd på en mørk tallerken.">
+            <div class="rett__topp">
+              <h3 class="rett__navn">Grillet Nyama Choma (lam)</h3>
+              <p class="rett__pris">249 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Klassisk østafrikansk grilltallerken stekt over åpen flamme. Serveres med krydret pilau-ris og kachumbari-salat.</p>
+            <p class="rett__allergener">Allergener: Ingen</p>
+            <button class="knapp knapp--primar rett__knapp legg-til"
+                    type="button"
+                    data-id="60" data-navn="Grillet Nyama Choma (lam)" data-pris="249">
+              Legg til i kurv
+              <span class="kun-skjermleser">Grillet Nyama Choma (lam)</span>
+            </button>
+          </article>
+
+          <article class="rett rett--populaer">
+            <!-- Bildet er Mohammad sitt (bilder/sambusa.jpg) -->
+            <img class="rett__bilde" src="bilder/sambusa.jpg" alt="Tre sprø sambusaer med en skål dipp.">
+            <div class="rett__topp">
+              <h3 class="rett__navn">Kylling Sambusa (3 stk)</h3>
+              <p class="rett__pris">119 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Sprø, hjemmelagde sambusaer fylt med krydret kylling og friske urter. Serveres med sterk korianderdipp.</p>
+            <p class="rett__allergener">Allergener: Hvetemel</p>
+            <button class="knapp knapp--primar rett__knapp legg-til"
+                    type="button"
+                    data-id="61" data-navn="Kylling Sambusa (3 stk)" data-pris="119">
+              Legg til i kurv
+              <span class="kun-skjermleser">Kylling Sambusa (3 stk)</span>
+            </button>
+          </article>
+
+          <article class="rett rett--populaer">
+            <img class="rett__bilde" src="bilder/pilau.jpg" alt="Krydret pilau-ris med biter av oksekjøtt.">
+            <div class="rett__topp">
+              <h3 class="rett__navn">Krydret Pilau-ris med oksekjøtt</h3>
+              <p class="rett__pris">199 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Tradisjonell risrett kokt i en smaksrik buljong med spisskummen, kardemomme, nellik og saftig oksekjøtt.</p>
+            <p class="rett__allergener">Allergener: Melk (smør)</p>
+            <button class="knapp knapp--primar rett__knapp legg-til"
+                    type="button"
+                    data-id="62" data-navn="Krydret Pilau-ris med oksekjøtt" data-pris="199">
+              Legg til i kurv
+              <span class="kun-skjermleser">Krydret Pilau-ris med oksekjøtt</span>
+            </button>
+          </article>
+
+          <article class="rett rett--populaer">
+            <img class="rett__bilde" src="bilder/hvitloksbrod.jpg" alt="Rundt hvitløksbrød med urter på et trebrett.">
+            <div class="rett__topp">
+              <h3 class="rett__navn">Safari Hvitløksbrød</h3>
+              <p class="rett__pris">89 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Stekt på takke og toppet med husets hvitløkssmør og ferske afrikanske urter.</p>
+            <p class="rett__allergener">Allergener: Hvetemel, Melk</p>
+            <button class="knapp knapp--utsolgt rett__knapp" type="button" disabled>
+              <span aria-hidden="true">⊗</span> Utsolgt i dag
+            </button>
+          </article>
+
+          <article class="rett rett--populaer">
+            <img class="rett__bilde" src="bilder/maiskolbe.jpg" alt="Grillet maiskolbe på et trebrett.">
+            <div class="rett__topp">
+              <h3 class="rett__navn">Grillet Maiskolbe med berbere-smør</h3>
+              <p class="rett__pris">69 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Søt maiskolbe penslet med aromatisk berbere-kryddersmør og grillet gyllenbrun.</p>
+            <p class="rett__allergener">Allergener: Melk</p>
+            <button class="knapp knapp--primar rett__knapp legg-til"
+                    type="button"
+                    data-id="64" data-navn="Grillet Maiskolbe med berbere-smør" data-pris="69">
+              Legg til i kurv
+              <span class="kun-skjermleser">Grillet Maiskolbe med berbere-smør</span>
+            </button>
+          </article>
+
+          <article class="rett rett--populaer">
+            <img class="rett__bilde" src="bilder/kachumbari.jpg" alt="Skål med hakket tomat, rødløk og koriander.">
+            <div class="rett__topp">
+              <h3 class="rett__navn">Kachumbari Tomatsalat</h3>
+              <p class="rett__pris">59 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Frisk, hakket salat med tomater, rødløk, chili, koriander og sitronsaft. Perfekt følge til grillmaten.</p>
+            <p class="rett__allergener">Allergener: Ingen</p>
+            <button class="knapp knapp--primar rett__knapp legg-til"
+                    type="button"
+                    data-id="65" data-navn="Kachumbari Tomatsalat" data-pris="59">
+              Legg til i kurv
+              <span class="kun-skjermleser">Kachumbari Tomatsalat</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="kategori" aria-labelledby="overskrift-forretter">
+        <span class="anker" id="forretter"></span>
+        <h2 class="seksjonstittel" id="overskrift-forretter">Forretter</h2>
+        <div class="retter">
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">1. Sambusa med kjøtt</h3>
+              <p class="rett__pris">79 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Tre sprøstekte trekanter fylt med krydret kjøttdeig og løk.</p>
+            <p class="rett__allergener">Allergener: gluten</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="1" data-navn="Sambusa med kjøtt" data-pris="79">
+              Legg til
+              <span class="kun-skjermleser">Sambusa med kjøtt i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">2. Sambusa med linser</h3>
+              <p class="rett__pris">75 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Tre sprøstekte trekanter fylt med linser og grønnsaker.</p>
+            <p class="rett__allergener">Allergener: gluten</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="2" data-navn="Sambusa med linser" data-pris="75">
+              Legg til
+              <span class="kun-skjermleser">Sambusa med linser i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">3. Kachumbari</h3>
+              <p class="rett__pris">69 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Frisk salat av tomat, rødløk, chili og lime.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="3" data-navn="Kachumbari" data-pris="69">
+              Legg til
+              <span class="kun-skjermleser">Kachumbari i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">4. Grillede kyllingvinger</h3>
+              <p class="rett__pris">95 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Seks vinger marinert i husets krydderblanding.</p>
+            <p class="rett__allergener">Allergener: sesam, soya</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="4" data-navn="Grillede kyllingvinger" data-pris="95">
+              Legg til
+              <span class="kun-skjermleser">Grillede kyllingvinger i handlekurven</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="kategori" aria-labelledby="overskrift-grillretter">
+        <span class="anker" id="grillretter"></span>
+        <h2 class="seksjonstittel" id="overskrift-grillretter">Grillretter</h2>
+        <div class="retter">
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">10. Nyama choma</h3>
+              <p class="rett__pris">269 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Langsomt grillet lam servert med ugali og kachumbari.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="10" data-navn="Nyama choma" data-pris="269">
+              Legg til
+              <span class="kun-skjermleser">Nyama choma i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">11. Kuku choma</h3>
+              <p class="rett__pris">239 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Halv grillet kylling marinert i hvitløk, ingefær og sitron.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="11" data-navn="Kuku choma" data-pris="239">
+              Legg til
+              <span class="kun-skjermleser">Kuku choma i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">12. Mishkaki</h3>
+              <p class="rett__pris">229 kr</p>
+            </div>
+            <p class="rett__beskrivelse">To spyd med marinert storfekjøtt, servert med ris og salat.</p>
+            <p class="rett__allergener">Allergener: soya, sesam</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="12" data-navn="Mishkaki" data-pris="229">
+              Legg til
+              <span class="kun-skjermleser">Mishkaki i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">13. Suya</h3>
+              <p class="rett__pris">239 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Tynne skiver storfekjøtt i peanøttkrydder, grillet over kull.</p>
+            <p class="rett__allergener">Allergener: peanøtter, sesam</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="13" data-navn="Suya" data-pris="239">
+              Legg til
+              <span class="kun-skjermleser">Suya i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">14. Grillet tilapia</h3>
+              <p class="rett__pris">259 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Hel fisk grillet med lime og urter, servert med ris.</p>
+            <p class="rett__allergener">Allergener: fisk</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="14" data-navn="Grillet tilapia" data-pris="259">
+              Legg til
+              <span class="kun-skjermleser">Grillet tilapia i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">15. Grillede grønnsaksspyd</h3>
+              <p class="rett__pris">199 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Paprika, løk, squash og sopp med krydderolje.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="15" data-navn="Grillede grønnsaksspyd" data-pris="199">
+              Legg til
+              <span class="kun-skjermleser">Grillede grønnsaksspyd i handlekurven</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="kategori" aria-labelledby="overskrift-gryter">
+        <span class="anker" id="gryter"></span>
+        <h2 class="seksjonstittel" id="overskrift-gryter">Gryter</h2>
+        <div class="retter">
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">20. Doro wat</h3>
+              <p class="rett__pris">249 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Kyllinggryte i berbere-saus, servert med kokt egg.</p>
+            <p class="rett__allergener">Allergener: egg</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="20" data-navn="Doro wat" data-pris="249">
+              Legg til
+              <span class="kun-skjermleser">Doro wat i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">21. Kjøttgryte med ris</h3>
+              <p class="rett__pris">239 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Langkokt storfekjøtt i tomat- og løksaus.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="21" data-navn="Kjøttgryte med ris" data-pris="239">
+              Legg til
+              <span class="kun-skjermleser">Kjøttgryte med ris i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">22. Linsegryte</h3>
+              <p class="rett__pris">199 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Røde linser i mildt krydret saus. Uten animalske produkter.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="22" data-navn="Linsegryte" data-pris="199">
+              Legg til
+              <span class="kun-skjermleser">Linsegryte i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">23. Spinat med jordnøtt</h3>
+              <p class="rett__pris">209 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Spinatgryte kokt med jordnøttsmør og tomat.</p>
+            <p class="rett__allergener">Allergener: peanøtter</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="23" data-navn="Spinat med jordnøtt" data-pris="209">
+              Legg til
+              <span class="kun-skjermleser">Spinat med jordnøtt i handlekurven</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="kategori" aria-labelledby="overskrift-tilbehor">
+        <span class="anker" id="tilbehor"></span>
+        <h2 class="seksjonstittel" id="overskrift-tilbehor">Tilbehør</h2>
+        <div class="retter">
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">30. Ugali</h3>
+              <p class="rett__pris">49 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Fast maisgrøt, serveres varm.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="30" data-navn="Ugali" data-pris="49">
+              Legg til
+              <span class="kun-skjermleser">Ugali i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">31. Chapati</h3>
+              <p class="rett__pris">45 kr</p>
+            </div>
+            <p class="rett__beskrivelse">To stekte flatbrød.</p>
+            <p class="rett__allergener">Allergener: gluten</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="31" data-navn="Chapati" data-pris="45">
+              Legg til
+              <span class="kun-skjermleser">Chapati i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">32. Krydret ris</h3>
+              <p class="rett__pris">55 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Ris kokt med løk, gulrot og krydder.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="32" data-navn="Krydret ris" data-pris="55">
+              Legg til
+              <span class="kun-skjermleser">Krydret ris i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">33. Pommes frites</h3>
+              <p class="rett__pris">59 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Stekte poteter med salt.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="33" data-navn="Pommes frites" data-pris="59">
+              Legg til
+              <span class="kun-skjermleser">Pommes frites i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">34. Husets chilisaus</h3>
+              <p class="rett__pris">25 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Sterk saus av chili, hvitløk og lime.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="34" data-navn="Husets chilisaus" data-pris="25">
+              Legg til
+              <span class="kun-skjermleser">Husets chilisaus i handlekurven</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="kategori" aria-labelledby="overskrift-barnemeny">
+        <span class="anker" id="barnemeny"></span>
+        <h2 class="seksjonstittel" id="overskrift-barnemeny">Barnemeny</h2>
+        <div class="retter">
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">40. Kyllingspyd med ris</h3>
+              <p class="rett__pris">109 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Ett mildt marinert spyd med ris og agurk.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="40" data-navn="Kyllingspyd med ris" data-pris="109">
+              Legg til
+              <span class="kun-skjermleser">Kyllingspyd med ris i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">41. Pølse med pommes frites</h3>
+              <p class="rett__pris">99 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Grillet pølse med pommes frites.</p>
+            <p class="rett__allergener">Allergener: gluten, sennep</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="41" data-navn="Pølse med pommes frites" data-pris="99">
+              Legg til
+              <span class="kun-skjermleser">Pølse med pommes frites i handlekurven</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="kategori" aria-labelledby="overskrift-drikke">
+        <span class="anker" id="drikke"></span>
+        <h2 class="seksjonstittel" id="overskrift-drikke">Drikke</h2>
+        <div class="retter">
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">50. Hibiskusjuice</h3>
+              <p class="rett__pris">49 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Kald juice av hibiskusblomst, lett søtet.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="50" data-navn="Hibiskusjuice" data-pris="49">
+              Legg til
+              <span class="kun-skjermleser">Hibiskusjuice i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">51. Mangojuice</h3>
+              <p class="rett__pris">49 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Kald mangojuice.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="51" data-navn="Mangojuice" data-pris="49">
+              Legg til
+              <span class="kun-skjermleser">Mangojuice i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">52. Brus 0,33 l</h3>
+              <p class="rett__pris">39 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Cola, Fanta eller Sprite.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="52" data-navn="Brus 0,33 l" data-pris="39">
+              Legg til
+              <span class="kun-skjermleser">Brus 0,33 l i handlekurven</span>
+            </button>
+          </article>
+
+          <article class="rett">
+            <div class="rett__topp">
+              <h3 class="rett__navn">53. Vann 0,5 l</h3>
+              <p class="rett__pris">29 kr</p>
+            </div>
+            <p class="rett__beskrivelse">Kullsyret eller uten kullsyre.</p>
+            <p class="rett__allergener">Ingen kjente allergener</p>
+            <button class="knapp knapp--sekundar knapp--liten rett__knapp legg-til"
+                    type="button"
+                    data-id="53" data-navn="Vann 0,5 l" data-pris="29">
+              Legg til
+              <span class="kun-skjermleser">Vann 0,5 l i handlekurven</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <p class="avstand-over--stor">
+        <a class="knapp knapp--sekundar" href="kurv.html">Gå til handlekurven</a>
+      </p>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+
+<!-- Melding når noe legges i kurven. aria-live gjør at skjermlesere leser den opp. -->
+<p id="kurv-melding" class="kurv-melding" aria-live="polite"></p>
+
+
+<!-- ===== BUNNFELT - identisk på alle sider ===================== -->
+<footer class="bunnfelt">
+  <div class="beholder">
+
+    <div class="bunnfelt__rutenett">
+
+      <section>
+        <h2>Safari Grill Restaurant</h2>
+        <p>
+          Afrikansk grillmat i Oslo. Spis hos oss, bestill takeaway
+          til henting, eller reserver bord.
+        </p>
+      </section>
+
+      <section>
+        <h2>Kontakt</h2>
+        <ul>
+          <li>Motzfeldts gate 7<br>0187 Oslo</li>
+          <li><a href="tel:+4798565465">985 65 465</a></li>
+          <li><a href="mailto:safarigrillrestaurant@gmail.com">safarigrillrestaurant@gmail.com</a></li>
+          <li>
+            <a href="https://www.instagram.com/safarirestaurant.oslo/"
+               rel="noopener">@safarirestaurant.oslo</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="apningstider-bunn">Åpningstider</h2>
+        <table class="apningstider" aria-labelledby="apningstider-bunn">
+          <tbody>
+            <tr><th scope="row">Mandag–fredag</th> <td>15.00–22.00</td></tr>
+            <tr><th scope="row">Lørdag–søndag</th> <td>13.00–23.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <p class="bunnfelt__bunn">
+      © 2026 Safari Grill Restaurant.
+      Nettstedet er utviklet som studentprosjekt i WEB1100 ved
+      Universitetet i Sørøst-Norge. Ingen bestillinger eller betalinger er ekte.
+    </p>
+
+  </div>
+</footer>
+
+<script src="js/legg-i-kurv.js"></script>
+</body>
+</html>

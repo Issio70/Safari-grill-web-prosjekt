@@ -1,0 +1,1707 @@
+/* ==========================================================================
+   Safari Grill Restaurant - felles stilark
+   WEB1100 Arbeidskrav 2
+
+   Dette arket brukes av ALLE sidene i nettstedet. Endringer her slar
+   gjennom overalt. Legg sidespesifikk CSS nederst i egne avsnitt, ikke
+   ved a endre verdiene i :root.
+
+   Innhold
+   1.  Designtokens
+   2.  Nullstilling og grunnleggende oppsett
+   3.  Typografi
+   4.  Layout og beholdere
+   5.  Lenker og fokusmarkering
+   6.  Knapper
+   7.  Kort og flater
+   8.  Toppmeny
+   9.  Bunnfelt
+   10. Hjelpeklasser
+   11. Menyside og rettekort
+   12. Handlekurv
+   13. Skjema
+   14. Brekkpunkt
+   15. Utskrift
+   16. Forside
+   17. Kurvmelding (Mohammad)
+   18. Justeringer ved sammenslaingen
+   19. Handlekurv, betaling og bekreftelse (Aria)
+   20. Bordreservasjon og intern oversikt (Ahmed)
+   ========================================================================== */
+
+
+/* 1. DESIGNTOKENS ---------------------------------------------------------
+   Fargene er byttet fra paletten i rapportens punkt 4.1.3 til blatt og hvitt.
+   Kontrastforholdene i kommentarene er regnet ut pa nytt mot hvit bakgrunn.
+   ------------------------------------------------------------------------- */
+
+:root {
+  /* Farger - blå og hvit. Kontrast er regnet ut mot hvit bakgrunn. */
+  --bakgrunn:     #FFFFFF;  /* hovedbakgrunn */
+  --flate:        #EEF3F9;  /* kortflater og seksjonsskiller */
+  --marine-900:   #0F2340;  /* brodtekst, toppmeny og bunnfelt, 15,7:1 */
+  --gra-600:      #4A5568;  /* sekundar tekst, 7,5:1 */
+  --bla-700:      #1D4E89;  /* overskrifter, lenker og aksent, 8,4:1 */
+  --bla-600:      #1F5FAD;  /* primarknapp med hvit tekst, 6,4:1 */
+  --bla-800:      #173E6E;  /* hover og sekundarknapp, 10,8:1 */
+  --lysbla:       #8DB8E8;  /* KUN pa mork marine flate, 7,6:1 */
+  --suksess-700:  #2D6A4F;  /* bekreftelser */
+  --feil-700:     #A4161A;  /* feilmeldinger */
+  --hvit:         #FFFFFF;
+
+  /* Lysbla klarer ikke kontrastkravet mot hvit bakgrunn. Den brukes bare
+     pa den morke toppmenyen, bunnfeltet og hero-bildet. */
+
+  /* Avstandsskala - alle verdier er multiplum av 8 px (grunnlinjen i 4.1.7) */
+  --rom-1: 0.5rem;   /*  8px */
+  --rom-2: 1rem;     /* 16px */
+  --rom-3: 1.5rem;   /* 24px */
+  --rom-4: 2rem;     /* 32px */
+  --rom-6: 3rem;     /* 48px */
+  --rom-8: 4rem;     /* 64px */
+
+  /* Typografi - skalaen fra 4.1.2 */
+  --skrift:        Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --tekst-h1:      2rem;      /* 32px */
+  --tekst-h2:      1.5rem;    /* 24px */
+  --tekst-h3:      1.25rem;   /* 20px */
+  --tekst-brod:    1rem;      /* 16px */
+  --tekst-liten:   0.875rem;  /* 14px - minste tillatte storrelse */
+
+  /* Layout */
+  --maksbredde:    1140px;
+  --sidemarg:      var(--rom-3);
+  --lesebredde:    68ch;      /* ca. 70 tegn, jf. 4.1.2 */
+
+  /* Form */
+  --radius:        8px;
+  --radius-liten:  4px;
+  --skygge:        0 1px 3px rgba(15, 35, 64, 0.12);
+  --skygge-hev:    0 4px 12px rgba(15, 35, 64, 0.16);
+  --kant:          1px solid rgba(15, 35, 64, 0.18);
+
+  /* Hoyden pa toppmenyen. Brukes av scroll-padding-top slik at
+     overskrifter ikke havner under menyen nar man hopper til en ID. */
+  --topphoyde:     72px;
+
+  /* Navnene Aria (kurv-betaling.css) og Ahmed (reservasjon.css) bruker.
+     De peker pa paletten over, slik at alle sidene far samme farger. */
+  --farge-primaer:       var(--bla-700);
+  --farge-primaer-mork:  var(--bla-800);
+  --farge-primaer-tekst: var(--hvit);
+  --farge-tekst:         var(--marine-900);
+  --farge-bakgrunn:      var(--bakgrunn);
+  --farge-boks:          var(--hvit);
+  --farge-lys:           var(--flate);
+  --farge-kant:          var(--gra-600);
+  --farge-feil:          var(--feil-700);
+  --farge-ok:            var(--suksess-700);
+}
+
+
+/* 2. NULLSTILLING OG GRUNNLEGGENDE OPPSETT -------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Ingen fast px-storrelse her. Da folger teksten brukerens egen
+     innstilling i nettleseren, slik kravet om 200 % forstorrelse krever. */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topphoyde) + var(--rom-2));
+}
+
+body {
+  margin: 0;
+  background-color: var(--bakgrunn);
+  color: var(--marine-900);
+  font-family: var(--skrift);
+  font-size: var(--tekst-brod);
+  line-height: 1.5;
+  overflow-wrap: break-word;   /* lange ord skal brekke, ikke skyve ut layouten */
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Respekter brukere som har slatt av animasjon i operativsystemet */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* 3. TYPOGRAFI ------------------------------------------------------------ */
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--rom-2);
+  color: var(--marine-900);
+  font-weight: bold;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--tekst-h1);  line-height: 1.2; }
+h2 { font-size: var(--tekst-h2);  line-height: 1.3; }
+h3 { font-size: var(--tekst-h3);  line-height: 1.4; }
+
+/* Sidetittelen i blatt */
+.sidetittel {
+  color: var(--bla-700);
+  margin-bottom: var(--rom-1);
+}
+
+/* Kort ingress under sidetittelen */
+.ingress {
+  font-size: 1.125rem;
+  color: var(--gra-600);
+  max-width: var(--lesebredde);
+  margin: 0 0 var(--rom-4);
+}
+
+p {
+  margin: 0 0 var(--rom-2);
+  max-width: var(--lesebredde);
+}
+
+.liten {
+  font-size: var(--tekst-liten);
+  color: var(--gra-600);
+}
+
+/* Dekorativ strek etter seksjonsoverskrifter */
+.seksjonstittel {
+  display: flex;
+  align-items: center;
+  gap: var(--rom-2);
+  color: var(--bla-700);
+  margin-bottom: var(--rom-3);
+}
+
+.seksjonstittel::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: var(--flate);
+}
+
+
+/* 4. LAYOUT OG BEHOLDERE -------------------------------------------------- */
+
+.beholder {
+  width: 100%;
+  max-width: var(--maksbredde);
+  margin-inline: auto;
+  padding-inline: var(--sidemarg);
+}
+
+/* Hovedinnholdet pa hver side */
+main {
+  display: block;
+  padding-block: var(--rom-6) var(--rom-8);
+  min-height: 60vh;
+}
+
+.seksjon {
+  margin-bottom: var(--rom-8);
+}
+
+/* Enkelt rutenett som folger brekkpunktene i 4.1.7.
+   Standard er en kolonne; tablet og skrivebord defineres i avsnitt 14. */
+.rutenett {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--rom-3);
+}
+
+/* Uten denne far rutenettkolonner en implisitt minstebredde lik innholdet,
+   og et langt ord kan presse hele siden bredere enn skjermen. */
+.rutenett > * {
+  min-width: 0;
+}
+
+
+/* 5. LENKER OG FOKUSMARKERING --------------------------------------------- */
+
+a {
+  color: var(--bla-700);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--marine-900);
+}
+
+/* Synlig fokusring pa alt som kan betjenes med tastatur.
+   Dette er suksesskriterium 2.4.7 og skal ikke fjernes. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--bla-700);
+  outline-offset: 2px;
+  border-radius: var(--radius-liten);
+}
+
+/* Hoppelenke for tastaturbrukere. Ligger skjult til den far fokus. */
+.hoppelenke {
+  position: absolute;
+  left: var(--rom-2);
+  top: -100px;
+  z-index: 100;
+  background-color: var(--bla-700);
+  color: var(--hvit);
+  padding: var(--rom-1) var(--rom-2);
+  border-radius: 0 0 var(--radius) var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+  transition: top 0.15s ease;
+}
+
+.hoppelenke:focus {
+  top: 0;
+  color: var(--hvit);
+}
+
+
+/* 6. KNAPPER -------------------------------------------------------------- */
+
+/* Alle klikkflater er minst 44 x 44 px, godt over kravet i 2.5.8. */
+.knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rom-1);
+  min-height: 44px;
+  padding: var(--rom-1) var(--rom-3);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: var(--tekst-brod);
+  line-height: 1.2;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Primarknapp: bla flate med hvit tekst. Maksimalt en per skjermbilde. */
+.knapp--primar {
+  background-color: var(--bla-600);
+  color: var(--hvit);
+}
+
+.knapp--primar:hover {
+  background-color: var(--bla-800);
+  color: var(--hvit);
+}
+
+/* Sekundarknapp: mork bla kant pa gjennomsiktig flate */
+.knapp--sekundar {
+  background-color: transparent;
+  border-color: var(--bla-800);
+  color: var(--bla-800);
+}
+
+.knapp--sekundar:hover {
+  background-color: var(--bla-800);
+  color: var(--hvit);
+}
+
+.knapp--liten {
+  min-height: 44px;
+  padding-inline: var(--rom-2);
+  font-size: var(--tekst-liten);
+}
+
+.knapp[aria-disabled="true"],
+.knapp:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* 7. KORT OG FLATER ------------------------------------------------------- */
+
+.kort {
+  background-color: var(--flate);
+  border: var(--kant);
+  border-radius: var(--radius);
+  padding: var(--rom-3);
+  box-shadow: var(--skygge);
+}
+
+.kort h3 {
+  margin-top: 0;
+  color: var(--bla-700);
+}
+
+/* Bildeplassholder. Brukes til bilder er pa plass, og viser tydelig at
+   noe mangler i stedet for a etterlate et tomt hull i layouten. */
+.bildeplass {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 220px;
+  padding: var(--rom-3);
+  background-color: var(--flate);
+  border: 2px dashed var(--gra-600);
+  border-radius: var(--radius);
+  color: var(--gra-600);
+  font-size: var(--tekst-liten);
+  overflow-wrap: anywhere;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: var(--rom-1);
+  font-size: var(--tekst-liten);
+  color: var(--gra-600);
+}
+
+/* Enkel definisjonsliste til kontaktopplysninger.
+   En kolonne som standard; to kolonner fra nettbrett og oppover
+   (se avsnitt 14). */
+.opplysninger {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rom-1) var(--rom-2);
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.opplysninger dt {
+  font-weight: bold;
+  color: var(--bla-700);
+}
+
+.opplysninger dd {
+  margin: 0 0 var(--rom-1);
+}
+
+@media (min-width: 48em) {
+  .opplysninger dd { margin-bottom: 0; }
+}
+
+/* Melding som vises nar noe gikk bra. Ikon og tekst i tillegg til farge,
+   slik at budskapet ikke hviler pa farge alene (1.4.1). */
+.melding {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rom-2);
+  padding: var(--rom-3);
+  border-radius: var(--radius);
+  border-left: 6px solid transparent;
+}
+
+.melding--suksess {
+  background-color: #E4EFE8;
+  border-left-color: var(--suksess-700);
+}
+
+.melding--feil {
+  background-color: #F7E3E3;
+  border-left-color: var(--feil-700);
+}
+
+.melding__ikon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hvit);
+  font-weight: bold;
+}
+
+.melding--suksess .melding__ikon { background-color: var(--suksess-700); }
+.melding--feil    .melding__ikon { background-color: var(--feil-700); }
+
+.melding p:last-child { margin-bottom: 0; }
+
+
+/* 8. TOPPMENY ------------------------------------------------------------- */
+
+.toppfelt {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--marine-900);
+  box-shadow: var(--skygge-hev);
+}
+
+.toppfelt__innhold {
+  display: flex;
+  flex-wrap: wrap;          /* brekker i stedet for a flyte over ved 200 % tekst */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rom-2);
+  min-height: var(--topphoyde);
+  padding-block: var(--rom-1);
+}
+
+.logo {
+  color: var(--hvit);
+  font-size: var(--tekst-h3);
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  min-width: 0;             /* lar logoen krympe og brekke ved stor tekst */
+}
+
+.logo:hover {
+  color: var(--flate);
+}
+
+.logo span {
+  color: var(--lysbla);
+}
+
+/* Hamburgerknappen vises bare pa mobil, se avsnitt 14 */
+.menyknapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rom-1);
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--rom-1) var(--rom-2);
+  background-color: transparent;
+  border: 2px solid var(--flate);
+  border-radius: var(--radius);
+  color: var(--bakgrunn);
+  font-family: inherit;
+  font-size: var(--tekst-brod);
+  cursor: pointer;
+}
+
+.menyknapp__strek,
+.menyknapp__strek::before,
+.menyknapp__strek::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: currentColor;
+  content: "";
+}
+
+.menyknapp__strek {
+  position: relative;
+}
+
+.menyknapp__strek::before { position: absolute; top: -6px; }
+.menyknapp__strek::after  { position: absolute; top:  6px; }
+
+.hovedmeny ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rom-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hovedmeny a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--rom-1) var(--rom-2);
+  color: var(--bakgrunn);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-liten) var(--radius-liten) 0 0;
+}
+
+.hovedmeny a:hover {
+  color: var(--hvit);
+  background-color: rgba(238, 243, 249, 0.1);
+}
+
+/* Gjeldende side markeres med understrek OG kraftigere vekt, slik at
+   markeringen ikke hviler pa farge alene (suksesskriterium 1.4.1). */
+.hovedmeny a[aria-current="page"] {
+  color: var(--hvit);
+  font-weight: bold;
+  border-bottom-color: var(--lysbla);
+}
+
+/* Kurvindikator */
+.kurv {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rom-1);
+}
+
+.kurv__antall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 6px;
+  background-color: var(--bla-600);
+  color: var(--hvit);
+  border-radius: 12px;
+  font-size: var(--tekst-liten);
+  font-weight: bold;
+}
+
+
+/* 9. BUNNFELT ------------------------------------------------------------- */
+
+.bunnfelt {
+  background-color: var(--marine-900);
+  color: var(--bakgrunn);
+  padding-block: var(--rom-6) var(--rom-3);
+}
+
+.bunnfelt__rutenett {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--rom-4);
+  margin-bottom: var(--rom-4);
+}
+
+/* Samme grunn som for .rutenett: hindrer at et langt ord sprenger kolonnen */
+.bunnfelt__rutenett > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bunnfelt h2 {
+  font-size: var(--tekst-h3);
+  color: var(--flate);
+  margin-bottom: var(--rom-2);
+}
+
+.bunnfelt a {
+  color: var(--bakgrunn);
+}
+
+.bunnfelt a:hover {
+  color: var(--lysbla);
+}
+
+/* .liten er gra mot hvitt og ma lysnes mot den morke bunnflaten,
+   ellers faller kontrasten langt under 4,5:1 */
+.bunnfelt .liten {
+  color: var(--flate);
+}
+
+.bunnfelt ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bunnfelt li {
+  margin-bottom: var(--rom-1);
+}
+
+/* Apningstider som enkel tabell. Tabell og ikke fritekst, slik at en
+   skjermleser leser dag og klokkeslett sammen (suksesskriterium 1.3.1). */
+.apningstider {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 320px;
+  font-size: var(--tekst-brod);
+}
+
+.apningstider th,
+.apningstider td {
+  text-align: left;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(238, 243, 249, 0.2);
+}
+
+.apningstider th {
+  font-weight: normal;
+}
+
+.apningstider td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bunnfelt__bunn {
+  padding-top: var(--rom-3);
+  border-top: 1px solid rgba(238, 243, 249, 0.2);
+  font-size: var(--tekst-liten);
+  color: var(--flate);
+}
+
+
+/* 10. HJELPEKLASSER ------------------------------------------------------- */
+
+/* Skjuler innhold visuelt, men lar skjermlesere lese det */
+.kun-skjermleser {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.full-bredde { max-width: none; }
+.midtstilt   { text-align: center; }
+
+/* Sma avstandsjusteringer, slik at vi slipper style-attributter i HTML */
+.avstand-over       { margin-top: var(--rom-2); }
+.avstand-over--stor { margin-top: var(--rom-3); }
+.uten-bunnmarg      { margin-bottom: 0; }
+
+/* Hoyere bildeplass, brukt til kartutsnittet */
+.bildeplass--stor { min-height: 320px; }
+
+/* Kartutsnittet er en lenke til Google Maps */
+.kart { display: block; }
+.kart img { width: 100%; border-radius: var(--radius); }
+
+/* Stort bilde under ingressen, f.eks. pa reservasjonssiden */
+.sidebilde {
+  width: 100%;
+  margin-bottom: var(--rom-3);
+  border-radius: var(--radius);
+}
+
+figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+
+/* 11. MENYSIDE OG RETTEKORT ----------------------------------------------- */
+
+/* Toskolonners oppsett: kategorimeny til venstre, retter til hoyre.
+   En kolonne som standard, to fra skrivebord (avsnitt 14). */
+.menyoppsett {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--rom-4);
+  align-items: start;
+}
+
+.menyoppsett > * { min-width: 0; }
+
+/* Kategorimenyen. Pa mobil ligger den som en vannrett rad man kan dra i,
+   pa skrivebord som en fast kolonne som folger med nar man ruller. */
+.kategorimeny ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--rom-1);
+  overflow-x: auto;
+  padding-bottom: var(--rom-1);
+}
+
+.kategorimeny a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--rom-1) var(--rom-2);
+  white-space: nowrap;
+  background-color: var(--flate);
+  border: var(--kant);
+  border-radius: var(--radius);
+  color: var(--marine-900);
+  text-decoration: none;
+  font-size: var(--tekst-liten);
+}
+
+.kategorimeny a:hover {
+  background-color: var(--bla-800);
+  border-color: var(--bla-800);
+  color: var(--hvit);
+}
+
+/* En kategori med sine retter */
+.kategori {
+  margin-bottom: var(--rom-8);
+}
+
+/* Usynlig ankerpunkt som ligger like langt over overskriften som
+   toppmenyen er hoy. Da dekker ikke menyen overskriften man hopper til. */
+.anker {
+  display: block;
+  position: relative;
+  top: calc(var(--topphoyde) * -1);
+  visibility: hidden;
+}
+
+.retter {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--rom-3);
+}
+
+.retter > * { min-width: 0; }
+
+.rett {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rom-1);
+  padding: var(--rom-3);
+  background-color: var(--flate);
+  border: var(--kant);
+  border-radius: var(--radius);
+  box-shadow: var(--skygge);
+}
+
+.rett__bilde {
+  width: 100%;
+  aspect-ratio: 604 / 360;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.rett__topp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--rom-1) var(--rom-2);
+}
+
+.rett__navn {
+  margin: 0;
+  font-size: 1.125rem;   /* 18px - leselig, men gir plass til prisen */
+  line-height: 1.3;
+  color: var(--marine-900);
+}
+
+.rett__pris {
+  margin: 0;
+  flex: none;
+  font-weight: bold;
+  color: var(--bla-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.rett__beskrivelse {
+  margin: 0;
+  max-width: none;
+}
+
+/* Allergener star som tekst, ikke bare som tall eller ikon, slik at
+   informasjonen ikke gar tapt for den som ikke kjenner nummersystemet. */
+.rett__allergener {
+  margin: 0;
+  font-size: var(--tekst-liten);
+  color: var(--gra-600);
+}
+
+.rett__knapp {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Populære retter: bildet går helt ut til kanten av kortet, og knappen
+   fyller hele bredden. */
+.rett--populaer {
+  overflow: hidden;
+  padding-top: 0;
+}
+
+.rett--populaer .rett__bilde {
+  width: calc(100% + 2 * var(--rom-3));
+  max-width: none;
+  margin: 0 calc(-1 * var(--rom-3)) var(--rom-1);
+  border-radius: 0;
+}
+
+.rett--populaer .bildeplass.rett__bilde {
+  min-height: 0;
+  border-width: 0 0 2px;
+}
+
+.rett--populaer .rett__topp { flex-wrap: nowrap; }
+
+.rett--populaer .rett__navn {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rett--populaer .rett__allergener {
+  margin-top: var(--rom-1);
+  color: var(--bla-800);
+  font-weight: 600;
+}
+
+.rett--populaer .rett__knapp {
+  align-self: stretch;
+  margin-top: auto;
+}
+
+/* Utsolgt: hvit flate med gra stiplet kant, tydelig forskjellig fra "Legg til" */
+.knapp--utsolgt,
+.knapp--utsolgt:disabled {
+  background-color: var(--hvit);
+  border: 2px dashed var(--gra-600);
+  color: var(--gra-600);
+  opacity: 1;
+}
+
+.seksjonstittel--stor {
+  font-size: 2.25rem;
+  color: var(--bla-700);
+}
+
+
+/* 12. HANDLEKURV ---------------------------------------------------------- */
+
+.handlekurv {
+  padding: var(--rom-3);
+  background-color: var(--flate);
+  border: var(--kant);
+  border-radius: var(--radius);
+  box-shadow: var(--skygge);
+}
+
+.handlekurv h2 {
+  margin-top: 0;
+  color: var(--bla-700);
+}
+
+.kurvliste {
+  list-style: none;
+  margin: 0 0 var(--rom-3);
+  padding: 0;
+}
+
+.kurvlinje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rom-2);
+  padding-block: var(--rom-2);
+  border-bottom: 1px solid rgba(15, 35, 64, 0.15);
+}
+
+.kurvlinje__navn {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.kurvlinje__pris {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.antallsvelger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rom-1);
+}
+
+/* Antallsvelgeren har bade knapper og et tallfelt, slik at den kan
+   betjenes med mus, tastatur og skjermleser. */
+.antallsvelger button {
+  width: 44px;
+  height: 44px;
+  font-size: var(--tekst-h3);
+  font-family: inherit;
+  line-height: 1;
+  background-color: transparent;
+  border: 2px solid var(--bla-800);
+  border-radius: var(--radius);
+  color: var(--bla-800);
+  cursor: pointer;
+}
+
+.antallsvelger button:hover {
+  background-color: var(--bla-800);
+  color: var(--hvit);
+}
+
+.antallsvelger input {
+  width: 3.5rem;
+  height: 44px;
+  text-align: center;
+  font-family: inherit;
+  font-size: var(--tekst-brod);
+  background-color: var(--hvit);
+  border: var(--kant);
+  border-radius: var(--radius-liten);
+}
+
+.kurvsum {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--rom-2);
+  padding-block: var(--rom-2);
+  font-size: var(--tekst-h3);
+  font-weight: bold;
+}
+
+.kurvsum span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tom kurv skal vise en forklaring og en vei videre,
+   ikke bare en blank flate. */
+.kurv-tom {
+  text-align: center;
+  padding-block: var(--rom-4);
+  color: var(--gra-600);
+}
+
+
+/* 13. SKJEMA -------------------------------------------------------------- */
+
+.skjema {
+  max-width: 34rem;
+}
+
+.felt {
+  margin-bottom: var(--rom-3);
+}
+
+/* Ledeteksten er alltid synlig, ikke bare plassholdertekst. Plassholder
+   forsvinner nar brukeren skriver, og svikter da nar hun skal kontrollere
+   det hun har fylt ut (suksesskriterium 3.3.2). */
+.felt label {
+  display: block;
+  margin-bottom: var(--rom-1);
+  font-weight: bold;
+}
+
+.felt__hjelp {
+  display: block;
+  margin-bottom: var(--rom-1);
+  font-size: var(--tekst-liten);
+  color: var(--gra-600);
+  font-weight: normal;
+}
+
+.felt input,
+.felt select,
+.felt textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--rom-1) var(--rom-2);
+  font-family: inherit;
+  font-size: var(--tekst-brod);
+  color: var(--marine-900);
+  background-color: var(--hvit);
+  border: 2px solid var(--gra-600);
+  border-radius: var(--radius-liten);
+}
+
+.felt textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.felt input[aria-invalid="true"],
+.felt select[aria-invalid="true"],
+.felt textarea[aria-invalid="true"] {
+  border-color: var(--feil-700);
+  background-color: #FFF5F5;
+}
+
+/* Feilmeldingen star ved feltet den gjelder, og sier hva brukeren skal
+   gjore - ikke bare at noe er galt. */
+.feilmelding {
+  display: block;
+  margin-top: var(--rom-1);
+  font-size: var(--tekst-liten);
+  font-weight: bold;
+  color: var(--feil-700);
+}
+
+.feilmelding:empty {
+  display: none;
+}
+
+.pakrevd {
+  color: var(--feil-700);
+  font-weight: bold;
+}
+
+
+/* 14. BREKKPUNKT ----------------------------------------------------------
+   Brekkpunktene folger tabellen i rapportens punkt 4.1.7.
+   Mobil er standard; reglene under legger til tablet og skrivebord.
+   Verdiene er oppgitt i em slik at de ogsa folger brukerens egen
+   tekststorrelse, ikke bare skjermbredden.
+   ------------------------------------------------------------------------- */
+
+/* --- Mobil: under 768 px --------------------------------------------- */
+@media (max-width: 47.9375em) {   /* 767 px */
+
+  :root { --sidemarg: var(--rom-2); }
+
+  /* Menyen legger seg under toppfeltet og apnes med hamburgerknappen */
+  .hovedmeny {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: none;
+    background-color: var(--marine-900);
+    border-top: 1px solid rgba(238, 243, 249, 0.2);
+    box-shadow: var(--skygge-hev);
+  }
+
+  .hovedmeny.er-apen {
+    display: block;
+  }
+
+  .hovedmeny ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--rom-1) var(--rom-2) var(--rom-2);
+  }
+
+  .hovedmeny a {
+    border-bottom: 1px solid rgba(238, 243, 249, 0.12);
+    border-radius: 0;
+  }
+
+  .hovedmeny a[aria-current="page"] {
+    border-left: 4px solid var(--lysbla);
+    border-bottom-color: rgba(238, 243, 249, 0.12);
+    padding-left: calc(var(--rom-2) - 4px);
+  }
+
+  .toppfelt__innhold { position: relative; }
+
+  h1 { font-size: 1.625rem; }
+}
+
+/* --- Nettbrett: 768 px og over ---------------------------------------- */
+@media (min-width: 48em) {        /* 768 px */
+
+  .menyknapp { display: none; }
+
+  .opplysninger {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  }
+
+  .rutenett--to  { grid-template-columns: repeat(2, 1fr); }
+  .rutenett--tre { grid-template-columns: repeat(2, 1fr); }
+
+  .retter { grid-template-columns: repeat(2, 1fr); }
+
+  .bunnfelt__rutenett { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- Skrivebord: 1140 px og over -------------------------------------- */
+@media (min-width: 71.25em) {     /* 1140 px */
+
+  .rutenett--tre { grid-template-columns: repeat(3, 1fr); }
+
+  .retter { grid-template-columns: repeat(3, 1fr); }
+
+  .bunnfelt__rutenett { grid-template-columns: 2fr 1fr 1fr; }
+
+  /* Kategorimenyen blir en fast kolonne til venstre */
+  .menyoppsett {
+    grid-template-columns: 220px 1fr;
+    gap: var(--rom-6);
+  }
+
+  .kategorimeny {
+    position: sticky;
+    top: calc(var(--topphoyde) + var(--rom-3));
+  }
+
+  .kategorimeny ul {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .kategorimeny a {
+    white-space: normal;
+  }
+}
+
+
+/* 15. UTSKRIFT ------------------------------------------------------------ */
+
+@media print {
+  .toppfelt,
+  .hoppelenke,
+  .menyknapp,
+  .kategorimeny,
+  .rett__knapp,
+  .handlekurv { display: none; }
+
+  body { background: #fff; color: #000; }
+
+  .menyoppsett { grid-template-columns: 1fr; }
+
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+}
+
+
+/* 16. FORSIDE -------------------------------------------------------------
+   Reglene under brukes bare av home.html. Lagt nederst slik avsnitt 1
+   sier: sidespesifikk CSS i eget avsnitt, ikke ved a endre :root.
+   ------------------------------------------------------------------------- */
+
+/* Hero-flaten øverst. Bildet legges inn som background-image nar det
+   foreligger; til da star plassholderteksten pa en mork bla flate. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 420px;
+  padding: var(--rom-6) 0;
+  background-color: var(--marine-900);
+  background-image: url("../bilder/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--bakgrunn);
+}
+
+/* Morkt sjikt over bildet. Uten dette avhenger tekstkontrasten av hvilket
+   bilde som ligger under, og kravet i 1.4.3 kan ryke nar bildet byttes. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 35, 64, 0.55);
+}
+
+.hero__innhold {
+  position: relative;      /* legger innholdet over sjiktet */
+  z-index: 1;
+}
+
+.hero__tittel {
+  color: var(--bakgrunn);
+  font-size: 2.5rem;
+  margin-bottom: var(--rom-2);
+}
+
+.hero__tittel span {
+  color: var(--lysbla);
+}
+
+.hero__undertekst {
+  font-size: 1.25rem;
+  color: var(--flate);
+  max-width: 34rem;
+  margin-bottom: 0;
+}
+
+/* Apningstidstabellen pa lys bakgrunn. Varianten i avsnitt 9 har lyse
+   skillelinjer beregnet pa den morke bunnflaten, og de forsvinner her. */
+.apningstider--lys th,
+.apningstider--lys td {
+  border-bottom-color: rgba(15, 35, 64, 0.18);
+}
+
+/* Dagens rad markeres med bade farge og halvfet skrift, aldri farge alene */
+.apningstider--lys .i-dag th,
+.apningstider--lys .i-dag td {
+  font-weight: bold;
+  color: var(--bla-700);
+}
+
+/* De tre inngangene. Hele kortet er klikkbart, ikke bare en liten lenke. */
+.inngang {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rom-1);
+  padding: var(--rom-4) var(--rom-3);
+  background-color: var(--flate);
+  border: var(--kant);
+  border-radius: var(--radius);
+  box-shadow: var(--skygge);
+  color: var(--marine-900);
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.inngang:hover {
+  color: var(--marine-900);
+  box-shadow: var(--skygge-hev);
+  transform: translateY(-2px);
+}
+
+.inngang__tittel {
+  margin: 0;
+  color: var(--bla-700);
+  font-size: var(--tekst-h3);
+}
+
+.inngang__tekst {
+  margin: 0;
+  max-width: none;
+  color: var(--gra-600);
+  font-size: var(--tekst-liten);
+}
+
+/* Pilen som viser at kortet forer videre. aria-hidden i HTML-en, slik at
+   skjermlesere ikke leser den opp som innhold. */
+.inngang__pil {
+  margin-top: auto;
+  padding-top: var(--rom-2);
+  font-weight: bold;
+  color: var(--bla-700);   /* ikke lysbla: den faller under 4,5:1 mot kortflaten */
+}
+
+@media (min-width: 48em) {
+  .hero { min-height: 480px; }
+  .hero__tittel { font-size: 3rem; }
+}
+
+/* 17. KURVMELDING (Mohammad) ----------------------------------------------
+   Meldingen som vises nar en rett legges i kurven. Elementet har
+   aria-live="polite" i meny.html, sa skjermlesere leser den opp.
+   ------------------------------------------------------------------------- */
+
+.kurv-melding {
+  position: fixed;   /* ligger fast nede i hjornet */
+  right: var(--rom-2);
+  bottom: var(--rom-2);
+  z-index: 60;
+  max-width: 340px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background-color: var(--suksess-700);
+  color: var(--hvit);
+  font-weight: bold;
+  box-shadow: var(--skygge-hev);
+}
+
+/* Nar meldingen er tom, skal den ikke synes */
+.kurv-melding:empty {
+  display: none;
+}
+
+@media (max-width: 47.9375em) {
+  .kurv-melding {
+    left: var(--rom-2);
+    max-width: none;
+  }
+}
+
+
+/* 18. JUSTERINGER VED SAMMENSLAINGEN --------------------------------------- */
+
+/* Forsiden starter med hero-bildet, sa main skal ikke ha luft over det */
+main:has(> .hero:first-child) {
+  padding-top: 0;
+}
+
+/* Kartbildet er tegnet i oransje. Fargene dreies over mot blatt, slik at
+   det passer med resten av nettsiden. */
+.kart img {
+  filter: hue-rotate(185deg) saturate(0.7);
+}
+
+/* Skillelinjen nederst i bunnfeltet skal ga over hele bredden */
+.bunnfelt__bunn {
+  max-width: none;
+}
+
+/* Sidetitlene hos Aria og Ahmed far samme bla farge som de andre sidene */
+.kb-side h1,
+.reservasjon h1 {
+  color: var(--bla-700);
+}
+
+
+
+/* 19. HANDLEKURV, BETALING OG BEKREFTELSE (Aria) --------------------------
+   Fra kurv-betaling.css. Reglene gjelder bare inne i <main class="kb-side">,
+   slik at de ikke kolliderer med de felles reglene over.
+   ------------------------------------------------------------------------- */
+
+/* Stiler for kurv, betaling og bekreftelse.
+   Fargene hentes fra --farge-* i avsnitt 1. */
+
+:root {
+  --kb-bakgrunn: var(--farge-bakgrunn, #ffffff);
+  --kb-tekst: var(--farge-tekst, #1f1f1f);
+  --kb-primaer: var(--farge-primaer, #8a1c1c);
+  --kb-primaer-tekst: var(--farge-primaer-tekst, #ffffff);
+  --kb-kant: var(--farge-kant, #767676);
+  --kb-feil: #b00020;
+  --kb-lys: var(--farge-lys, #f5f2ee);
+}
+
+.kb-side { max-width: 60rem; margin: 0 auto; padding: 1rem; color: var(--kb-tekst); }
+
+.kb-side .kb-tabell { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+.kb-side .kb-tabell caption { text-align: left; font-weight: bold; padding-bottom: .5rem; }
+.kb-side .kb-tabell th,
+.kb-side .kb-tabell td { text-align: left; padding: .6rem; border-bottom: 1px solid var(--kb-kant); }
+.kb-side .kb-tabell td.tall,
+.kb-side .kb-tabell th.tall { text-align: right; }
+
+.kb-side .antall-kontroll { display: inline-flex; align-items: center; gap: .5rem; }
+.kb-side .antall-kontroll button { min-width: 2.75rem; min-height: 2.75rem; }
+
+.kb-side .kb-knapp {
+  display: inline-block; min-height: 2.75rem; padding: .6rem 1.2rem;
+  background: var(--kb-primaer); color: var(--kb-primaer-tekst);
+  border: 2px solid var(--kb-primaer); border-radius: .4rem;
+  font: inherit; font-weight: bold; text-decoration: none; cursor: pointer;
+}
+.kb-side .kb-knapp.sekundaer { background: transparent; color: var(--kb-primaer); }
+.kb-side .kb-knapp:focus-visible,
+.kb-side input:focus-visible,
+.kb-side select:focus-visible,
+.kb-side .antall-kontroll button:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+
+.kb-side .kb-oppsummering { background: var(--kb-lys); padding: 1rem; border-radius: .5rem; margin-block: 1rem; }
+.kb-side .kb-oppsummering dl { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; margin: 0; }
+.kb-side .kb-oppsummering dd { margin: 0; text-align: right; }
+.kb-side .kb-oppsummering .total { font-weight: bold; font-size: 1.15em; }
+
+.kb-side .kb-handlinger { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+
+/* Skjema */
+.kb-side .kb-skjema fieldset { border: 1px solid var(--kb-kant); border-radius: .5rem; margin-block: 1.25rem; padding: 1rem; }
+.kb-side .kb-skjema legend { font-weight: bold; padding-inline: .4rem; }
+.kb-side .felt { margin-block: .9rem; }
+.kb-side .felt label { display: block; font-weight: bold; margin-bottom: .25rem; }
+.kb-side .felt .hjelp { display: block; font-size: .9em; margin-bottom: .25rem; }
+.kb-side .felt input,
+.kb-side .felt select {
+  width: 100%; max-width: 28rem; min-height: 2.75rem; padding: .5rem;
+  font: inherit; border: 2px solid var(--kb-kant); border-radius: .3rem;
+  background: var(--kb-bakgrunn); color: var(--kb-tekst);
+}
+.kb-side .felt input[aria-invalid="true"] { border-color: var(--kb-feil); }
+.kb-side .feilmelding { color: var(--kb-feil); font-weight: bold; margin-top: .25rem; }
+.kb-side .feilmelding:empty { display: none; }
+.kb-side .felt-rad { display: flex; flex-wrap: wrap; gap: 1rem; }
+.kb-side .valg { display: flex; align-items: center; gap: .6rem; margin-block: .5rem; }
+.kb-side .valg input { width: 1.4rem; height: 1.4rem; min-height: 0; }
+.kb-side .valg label { font-weight: normal; margin: 0; }
+
+.kb-side .feiloppsummering {
+  border: 3px solid var(--kb-feil); background: #fdecee; padding: 1rem;
+  border-radius: .5rem; margin-block: 1rem;
+}
+.kb-side .feiloppsummering[hidden] { display: none; }
+.kb-side .feiloppsummering a { color: var(--kb-feil); font-weight: bold; }
+
+.skjult-fra-syn { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.kb-side .tom-kurv { padding: 2rem 0; }
+
+@media (max-width: 40rem) {
+  .kb-side .kb-tabell thead { position: absolute; left: -9999px; }
+  .kb-side .kb-tabell tr { display: block; border-bottom: 2px solid var(--kb-kant); padding-block: .5rem; }
+  .kb-side .kb-tabell td { display: flex; justify-content: space-between; border: 0; padding: .3rem .2rem; }
+  .kb-side .kb-tabell td::before { content: attr(data-label); font-weight: bold; }
+}
+
+@media (prefers-reduced-motion: reduce) { .kb-side * { transition: none !important; animation: none !important; } }
+
+
+/* 20. BORDRESERVASJON OG INTERN OVERSIKT (Ahmed) ---------------------------
+   Fra reservasjon.css. Reglene gjelder bare inne i <main class="reservasjon">.
+   ------------------------------------------------------------------------- */
+
+/* Stil for Bestill bord, bekreftelse og interne sider.
+   Fargene hentes fra --farge-* i avsnitt 1. */
+
+:root {
+  --res-hoved: var(--farge-primaer, #8a3b12);     /* knapper, lenker */
+  --res-hoved-mork: var(--farge-primaer-mork, #5e270b);
+  --res-tekst: var(--farge-tekst, #222222);
+  --res-bakgrunn: var(--farge-bakgrunn, #fffaf3);
+  --res-boks: var(--farge-boks, #ffffff);
+  --res-kant: #4A5568;
+  --res-feil: #b00020;
+  --res-ok: #1e6b34;
+}
+
+.reservasjon {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--res-tekst);
+}
+
+.reservasjon h1 {
+  margin-top: 0;
+}
+
+/* Skjult for øyet, men lest opp av skjermleser */
+.skjult {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Skjema ---------- */
+
+.reservasjon fieldset {
+  border: 1px solid var(--res-kant);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0 0 1.5rem;
+  background: var(--res-boks);
+}
+
+.reservasjon legend {
+  font-weight: bold;
+  padding: 0 0.4rem;
+}
+
+.reservasjon .felt {
+  margin-bottom: 1.1rem;
+}
+
+.reservasjon .felt:last-child {
+  margin-bottom: 0;
+}
+
+.reservasjon .felt label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.reservasjon .felt input,
+.reservasjon .felt select,
+.reservasjon .felt textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;          /* 16px hindrer zoom på iPhone */
+  padding: 0.6rem;
+  border: 2px solid var(--res-kant);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--res-tekst);
+}
+
+.reservasjon .hjelpetekst {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Tydelig fokus for tastaturbrukere */
+.reservasjon .felt input:focus-visible,
+.reservasjon .felt select:focus-visible,
+.reservasjon .felt textarea:focus-visible,
+.reservasjon .knapp:focus-visible,
+.reservasjon .feiloppsummering:focus-visible,
+.reservasjon a:focus-visible {
+  outline: 3px solid var(--res-hoved);
+  outline-offset: 2px;
+}
+
+/* ---------- Feil ---------- */
+
+.reservasjon .felt input[aria-invalid="true"],
+.reservasjon .felt select[aria-invalid="true"] {
+  border-color: var(--res-feil);
+}
+
+.reservasjon .feilmelding {
+  margin: 0.3rem 0 0;
+  color: var(--res-feil);
+  font-weight: bold;
+}
+
+.reservasjon .feilmelding:empty {
+  display: none;
+}
+
+/* Feilen vises med symbol + tekst, ikke bare farge */
+.reservasjon .feilmelding::before {
+  content: "⚠ ";
+}
+
+.reservasjon .feiloppsummering {
+  border: 3px solid var(--res-feil);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  background: #fdecee;
+}
+
+.reservasjon .feiloppsummering h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.reservasjon .feiloppsummering ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.reservasjon .feiloppsummering a {
+  color: var(--res-feil);
+}
+
+/* ---------- Knapper ---------- */
+
+.reservasjon .knapp {
+  display: inline-block;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  min-height: 44px;         /* stort nok trykkområde på mobil */
+  border: none;
+  border-radius: 6px;
+  background: var(--res-hoved);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.reservasjon .knapp:hover {
+  background: var(--res-hoved-mork);
+}
+
+.reservasjon .knapp-sekundar {
+  background: transparent;
+  color: var(--res-hoved);
+  border: 2px solid var(--res-hoved);
+}
+
+.reservasjon .knapp-sekundar:hover {
+  background: var(--res-hoved);
+  color: #fff;
+}
+
+.reservasjon .knapp-liten {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  min-height: 36px;
+}
+
+.reservasjon .knapp-fare {
+  background: var(--res-feil);
+}
+
+/* ---------- Bekreftelse ---------- */
+
+.reservasjon .bekreftelse-boks {
+  border: 3px solid var(--res-ok);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  background: var(--res-boks);
+  margin-bottom: 1.5rem;
+}
+
+.reservasjon .bekreftelse-boks h2 {
+  margin-top: 0;
+  color: var(--res-ok);
+}
+
+.reservasjon .detaljer {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+
+.reservasjon .detaljer dt {
+  font-weight: bold;
+}
+
+.reservasjon .detaljer dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.reservasjon .knapperad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Intern side ---------- */
+
+.reservasjon.intern {
+  max-width: 1000px;
+}
+
+.reservasjon .intern-merknad {
+  border-left: 4px solid var(--res-hoved);
+  padding: 0.5rem 1rem;
+  background: var(--res-boks);
+}
+
+.reservasjon .tabell-ramme {
+  overflow-x: auto;          /* tabellen kan rulles sidelengs på mobil */
+}
+
+.reservasjon table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--res-boks);
+  margin-bottom: 1rem;
+}
+
+.reservasjon th,
+.reservasjon td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--res-kant);
+  vertical-align: top;
+}
+
+.reservasjon th {
+  background: var(--res-hoved);
+  color: #fff;
+}
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 480px) {
+  .reservasjon .detaljer {
+    grid-template-columns: 1fr;
+  }
+
+  .reservasjon .detaljer dd {
+    margin-bottom: 0.5rem;
+  }
+
+  .reservasjon .knapp {
+    width: 100%;
+    text-align: center;
+  }
+}

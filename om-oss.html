@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Om oss – Safari Grill Restaurant</title>
+  <meta name="description" content="Bli kjent med Safari Grill Restaurant i Oslo. Her finner du adresse, åpningstider, kontaktinformasjon og bilder av lokalet.">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/hovedmeny.js" defer></script>
+  <script src="js/kurv-hjelp.js"></script>
+</head>
+
+<body>
+
+<a class="hoppelenke" href="#hovedinnhold">Hopp til hovedinnhold</a>
+
+
+<!-- ===== TOPPFELT - identisk på alle sider ===================== -->
+<header class="toppfelt">
+  <div class="beholder toppfelt__innhold">
+
+    <a class="logo" href="home.html">Safari <span>Grill</span></a>
+
+    <button class="menyknapp" type="button"
+            aria-expanded="false" aria-controls="hovedmeny">
+      <span class="menyknapp__strek" aria-hidden="true"></span>
+      Meny
+    </button>
+
+    <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="home.html">Forside</a></li>
+        <li><a href="meny.html">Meny</a></li>
+        <li><a href="reservasjon.html">Bestill bord</a></li>
+        <li><a href="om-oss.html" aria-current="page">Om oss</a></li>
+        <li>
+          <a class="kurv" href="kurv.html">
+            Kurv
+            <span class="kurv__antall" id="kurvteller">0</span>
+            <span class="kun-skjermleser">varer i handlekurven</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+
+<!-- ===== HOVEDINNHOLD ========================================== -->
+<main id="hovedinnhold">
+  <div class="beholder">
+
+    <h1 class="sidetittel">Om oss</h1>
+    <p class="ingress">
+      Safari Grill Restaurant er et lite spisested i Oslo med afrikansk
+      grillmat. Her finner du praktisk informasjon om hvor vi holder til,
+      når vi har åpent, og hvordan du får tak i oss.
+    </p>
+
+
+    <!-- ---- Presentasjon ------------------------------------------ -->
+    <section class="seksjon" aria-labelledby="om-restauranten">
+      <h2 class="seksjonstittel" id="om-restauranten">Restauranten</h2>
+
+      <p>
+        Vi lager maten fra grunnen av hver dag, og grillen står i
+        sentrum av kjøkkenet. Menyen er ikke lang, men det som står på
+        den har vi laget mange ganger før. Retter med kjøtt, kylling og
+        fisk serveres med ris, salat og husets sauser, og vi har flere
+        alternativer uten kjøtt.
+      </p>
+
+      <p>
+        Lokalet er lite og uformelt. Du kan spise hos oss, hente
+        takeaway på vei hjem, eller reservere bord hvis dere er flere.
+        Har du en allergi eller et hensyn vi bør vite om, si fra når du
+        bestiller, så ordner vi det.
+      </p>
+
+      <!-- Bildene er fra Serigne (lokalet, bordet) og grillretten fra menyen.
+           Bytt dem gjerne ut når det er tatt egne bilder av lokalet. -->
+      <div class="rutenett rutenett--tre">
+
+        <figure>
+          <img src="bilder/lokalet.jpg"
+               alt="Spisesalen med trebord, levende lys og afrikanske masker på veggene.">
+          <figcaption>Lokalet sett fra inngangen.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="bilder/reserver-bord.jpg"
+               alt="Dekket bord med levende lys, blomster og et glass rødvin foran peisen.">
+          <figcaption>Sitteområdet.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="bilder/nyama-choma.jpg"
+               alt="Grillet lammekjøtt og grønnsaksspyd på en mørk tallerken.">
+          <figcaption>Nyama choma rett fra grillen.</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- ---- Kontakt og åpningstider ------------------------------- -->
+    <section class="seksjon" aria-labelledby="kontakt">
+      <h2 class="seksjonstittel" id="kontakt">Kontakt oss</h2>
+
+      <div class="rutenett rutenett--to">
+
+        <div class="kort">
+          <h3>Kontaktinformasjon</h3>
+
+          <!-- Kontaktinfo fra Mohammad sin levering. -->
+          <dl class="opplysninger">
+            <dt>Adresse</dt>
+            <dd>Motzfeldts gate 7<br>0187 Oslo</dd>
+
+            <dt>Telefon</dt>
+            <dd><a href="tel:+4798565465">985 65 465</a></dd>
+
+            <dt>E-post</dt>
+            <dd><a href="mailto:safarigrillrestaurant@gmail.com">safarigrillrestaurant@gmail.com</a></dd>
+
+            <dt>Instagram</dt>
+            <dd>
+              <a href="https://www.instagram.com/safarirestaurant.oslo/"
+                 rel="noopener">@safarirestaurant.oslo</a>
+            </dd>
+          </dl>
+
+          <p class="avstand-over--stor">
+            <a class="knapp knapp--primar" href="reservasjon.html">
+              Reserver bord
+            </a>
+          </p>
+        </div>
+
+        <div class="kort">
+          <h3 id="apningstider-om">Åpningstider</h3>
+
+          <!-- Åpningstidene må bekreftes av restauranten -->
+          <table class="apningstider" aria-labelledby="apningstider-om">
+            <tbody>
+              <tr><th scope="row">Mandag</th>  <td>15.00–22.00</td></tr>
+              <tr><th scope="row">Tirsdag</th> <td>15.00–22.00</td></tr>
+              <tr><th scope="row">Onsdag</th>  <td>15.00–22.00</td></tr>
+              <tr><th scope="row">Torsdag</th> <td>15.00–22.00</td></tr>
+              <tr><th scope="row">Fredag</th>  <td>15.00–22.00</td></tr>
+              <tr><th scope="row">Lørdag</th>  <td>13.00–23.00</td></tr>
+              <tr><th scope="row">Søndag</th>  <td>13.00–23.00</td></tr>
+            </tbody>
+          </table>
+
+          <p class="liten avstand-over">
+            Ved høytider kan åpningstidene avvike. Ring oss gjerne
+            hvis du er usikker.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ---- Kart --------------------------------------------------- -->
+    <section class="seksjon" aria-labelledby="finn-fram">
+      <h2 class="seksjonstittel" id="finn-fram">Finn fram</h2>
+
+      <p>
+        Restauranten ligger i Motzfeldts gate 7 på Grønland, et par minutters
+        gange fra Grønland T-banestasjon. Trykk på
+        kartet for å åpne veibeskrivelse i Google Maps.
+      </p>
+      <a class="kart" href="https://www.google.com/maps/search/?api=1&query=Motzfeldts+gate+7,+0187+Oslo"
+         rel="noopener">
+        <img src="bilder/kart.jpg"
+             alt="Kart som viser hvor Safari Grill Restaurant ligger. Åpner Google Maps.">
+      </a>
+    </section>
+
+  </div>
+</main>
+
+
+<!-- ===== BUNNFELT - identisk på alle sider ===================== -->
+<footer class="bunnfelt">
+  <div class="beholder">
+
+    <div class="bunnfelt__rutenett">
+
+      <section>
+        <h2>Safari Grill Restaurant</h2>
+        <p>
+          Afrikansk grillmat i Oslo. Spis hos oss, bestill takeaway
+          til henting, eller reserver bord.
+        </p>
+      </section>
+
+      <section>
+        <h2>Kontakt</h2>
+        <ul>
+          <li>Motzfeldts gate 7<br>0187 Oslo</li>
+          <li><a href="tel:+4798565465">985 65 465</a></li>
+          <li><a href="mailto:safarigrillrestaurant@gmail.com">safarigrillrestaurant@gmail.com</a></li>
+          <li>
+            <a href="https://www.instagram.com/safarirestaurant.oslo/"
+               rel="noopener">@safarirestaurant.oslo</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="apningstider-bunn">Åpningstider</h2>
+        <table class="apningstider" aria-labelledby="apningstider-bunn">
+          <tbody>
+            <tr><th scope="row">Mandag–fredag</th> <td>15.00–22.00</td></tr>
+            <tr><th scope="row">Lørdag–søndag</th> <td>13.00–23.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <p class="bunnfelt__bunn">
+      © 2026 Safari Grill Restaurant.
+      Nettstedet er utviklet som studentprosjekt i WEB1100 ved
+      Universitetet i Sørøst-Norge. Ingen bestillinger eller betalinger er ekte.
+    </p>
+
+  </div>
+</footer>
+
+</body>
+</html>

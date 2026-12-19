@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bordet er reservert – Safari Grill</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/hovedmeny.js" defer></script>
+  <script src="js/kurv-hjelp.js"></script>
+</head>
+<body>
+
+  
+<a class="hoppelenke" href="#hovedinnhold">Hopp til hovedinnhold</a>
+
+<!-- ===== TOPPFELT - identisk på alle sider ===================== -->
+<header class="toppfelt">
+  <div class="beholder toppfelt__innhold">
+
+    <a class="logo" href="home.html">Safari <span>Grill</span></a>
+
+    <button class="menyknapp" type="button"
+            aria-expanded="false" aria-controls="hovedmeny">
+      <span class="menyknapp__strek" aria-hidden="true"></span>
+      Meny
+    </button>
+
+    <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="home.html">Forside</a></li>
+        <li><a href="meny.html">Meny</a></li>
+        <li><a href="reservasjon.html">Bestill bord</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li>
+          <a class="kurv" href="kurv.html">
+            Kurv
+            <span class="kurv__antall" id="kurvteller">0</span>
+            <span class="kun-skjermleser">varer i handlekurven</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+  <main id="hovedinnhold" class="reservasjon">
+    <!-- tabindex="-1" gjør at vi kan flytte fokus hit, så skjermleseren leser overskriften først -->
+    <h1 id="overskrift" tabindex="-1">Takk! Bordet er reservert</h1>
+
+    <div id="bekreftelse" class="bekreftelse-boks">
+      <h2>Din reservasjon</h2>
+      <dl class="detaljer">
+        <dt>Referanse</dt>  <dd id="b-referanse"></dd>
+        <dt>Dato</dt>       <dd id="b-dato"></dd>
+        <dt>Klokkeslett</dt><dd id="b-tid"></dd>
+        <dt>Antall</dt>     <dd id="b-antall"></dd>
+        <dt>Navn</dt>       <dd id="b-navn"></dd>
+        <dt>Mobil</dt>      <dd id="b-telefon"></dd>
+        <dt>E-post</dt>     <dd id="b-epost"></dd>
+        <dt>Kommentar</dt>  <dd id="b-kommentar"></dd>
+      </dl>
+    </div>
+
+    <p id="b-info">Vis referansen når du kommer. Bordet holdes i 15 minutter etter avtalt tid. Må du avbestille, ring oss på <a href="tel:+4798565465">985 65 465</a>.</p>
+
+    <!-- Vises bare hvis det ikke finnes noen reservasjon -->
+    <p id="ingen-reservasjon" hidden>Vi finner ingen reservasjon. Kanskje siden ble åpnet direkte?</p>
+
+    <div class="knapperad">
+      <a href="meny.html" class="knapp">Se menyen</a>
+      <a href="home.html" class="knapp knapp-sekundar">Til forsiden</a>
+    </div>
+  </main>
+
+  <!-- ===== BUNNFELT - identisk på alle sider ===================== -->
+<footer class="bunnfelt">
+  <div class="beholder">
+
+    <div class="bunnfelt__rutenett">
+
+      <section>
+        <h2>Safari Grill Restaurant</h2>
+        <p>
+          Afrikansk grillmat i Oslo. Spis hos oss, bestill takeaway
+          til henting, eller reserver bord.
+        </p>
+      </section>
+
+      <section>
+        <h2>Kontakt</h2>
+        <ul>
+          <li>Motzfeldts gate 7<br>0187 Oslo</li>
+          <li><a href="tel:+4798565465">985 65 465</a></li>
+          <li><a href="mailto:safarigrillrestaurant@gmail.com">safarigrillrestaurant@gmail.com</a></li>
+          <li>
+            <a href="https://www.instagram.com/safarirestaurant.oslo/"
+               rel="noopener">@safarirestaurant.oslo</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="apningstider-bunn">Åpningstider</h2>
+        <table class="apningstider" aria-labelledby="apningstider-bunn">
+          <tbody>
+            <tr><th scope="row">Mandag–fredag</th> <td>15.00–22.00</td></tr>
+            <tr><th scope="row">Lørdag–søndag</th> <td>13.00–23.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <p class="bunnfelt__bunn">
+      © 2026 Safari Grill Restaurant.
+      Nettstedet er utviklet som studentprosjekt i WEB1100 ved
+      Universitetet i Sørøst-Norge. Ingen bestillinger eller betalinger er ekte.
+    </p>
+
+  </div>
+</footer>
+
+  <script>
+    // Henter siste reservasjon fra localStorage og viser den
+    let reservasjon = null;
+    try {
+      reservasjon = JSON.parse(localStorage.getItem("safariSisteReservasjon"));
+    } catch (e) {
+      reservasjon = null;
+    }
+
+    if (reservasjon) {
+      // Viser datoen pent, f.eks. "lørdag 31. oktober 2026"
+      const dato = new Date(reservasjon.dato + "T12:00:00");
+      const penDato = dato.toLocaleDateString("nb-NO", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+
+      // textContent (ikke innerHTML) gjør at det brukeren skrev aldri tolkes som kode
+      document.getElementById("b-referanse").textContent = reservasjon.referanse;
+      document.getElementById("b-dato").textContent = penDato;
+      document.getElementById("b-tid").textContent = "kl. " + reservasjon.tid;
+      document.getElementById("b-antall").textContent = reservasjon.antall + (reservasjon.antall === 1 ? " person" : " personer");
+      document.getElementById("b-navn").textContent = reservasjon.navn;
+      document.getElementById("b-telefon").textContent = reservasjon.telefon;
+      document.getElementById("b-epost").textContent = reservasjon.epost;
+      document.getElementById("b-kommentar").textContent = reservasjon.kommentar || "Ingen";
+    } else {
+      document.getElementById("overskrift").textContent = "Ingen reservasjon funnet";
+      document.getElementById("bekreftelse").hidden = true;
+      document.getElementById("b-info").hidden = true;
+      document.getElementById("ingen-reservasjon").hidden = false;
+      document.querySelector(".knapperad a").href = "reservasjon.html";
+      document.querySelector(".knapperad a").textContent = "Bestill bord";
+    }
+
+    document.getElementById("overskrift").focus();
+  </script>
+</body>
+</html>

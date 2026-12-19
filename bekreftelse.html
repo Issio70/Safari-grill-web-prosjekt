@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordrebekreftelse – Restaurant</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/hovedmeny.js" defer></script>
+  <script src="js/kurv-hjelp.js"></script>
+</head>
+<body>
+  <a class="hoppelenke" href="#hovedinnhold">Hopp til hovedinnhold</a>
+
+  <!-- ===== TOPPFELT - identisk på alle sider ===================== -->
+<header class="toppfelt">
+  <div class="beholder toppfelt__innhold">
+
+    <a class="logo" href="home.html">Safari <span>Grill</span></a>
+
+    <button class="menyknapp" type="button"
+            aria-expanded="false" aria-controls="hovedmeny">
+      <span class="menyknapp__strek" aria-hidden="true"></span>
+      Meny
+    </button>
+
+    <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="home.html">Forside</a></li>
+        <li><a href="meny.html">Meny</a></li>
+        <li><a href="reservasjon.html">Bestill bord</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li>
+          <a class="kurv" href="kurv.html">
+            Kurv
+            <span class="kurv__antall" id="kurvteller">0</span>
+            <span class="kun-skjermleser">varer i handlekurven</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+  <div id="statusvarsel" class="skjult-fra-syn" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="hovedinnhold" class="kb-side" tabindex="-1">
+
+    <div id="ingen-ordre" hidden>
+      <h1>Ingen ordre funnet</h1>
+      <p>Vi finner ingen nylig bestilling på denne enheten.</p>
+      <a class="kb-knapp" href="meny.html">Se menyen</a>
+    </div>
+
+    <div id="ordre-innhold" hidden>
+      <h1 id="bekreftelse-tittel" tabindex="-1">Takk for bestillingen!</h1>
+      <p>Vi har mottatt bestillingen din. En bekreftelse er sendt til <strong id="b-epost"></strong>.</p>
+
+      <div class="kb-oppsummering">
+        <dl>
+          <dt>Ordrenummer</dt><dd id="b-nummer"></dd>
+          <dt>Tidspunkt</dt><dd id="b-tid"></dd>
+          <dt>Levering</dt><dd id="b-levering"></dd>
+          <dt>Betalingsmåte</dt><dd id="b-betaling"></dd>
+        </dl>
+      </div>
+
+      <table class="kb-tabell">
+        <caption>Det du har bestilt</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rett</th>
+            <th scope="col" class="tall">Antall</th>
+            <th scope="col" class="tall">Sum</th>
+          </tr>
+        </thead>
+        <tbody id="b-rader"></tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="2">Varer</th><td class="tall" id="b-varesum"></td></tr>
+          <tr><th scope="row" colspan="2">Levering</th><td class="tall" id="b-frakt"></td></tr>
+          <tr><th scope="row" colspan="2">Totalt</th><td class="tall" id="b-total"></td></tr>
+        </tfoot>
+      </table>
+
+      <div class="kb-handlinger">
+        <a class="kb-knapp" href="home.html">Tilbake til forsiden</a>
+        <button type="button" class="kb-knapp sekundaer" id="skriv-ut">Skriv ut bekreftelsen</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== BUNNFELT - identisk på alle sider ===================== -->
+<footer class="bunnfelt">
+  <div class="beholder">
+
+    <div class="bunnfelt__rutenett">
+
+      <section>
+        <h2>Safari Grill Restaurant</h2>
+        <p>
+          Afrikansk grillmat i Oslo. Spis hos oss, bestill takeaway
+          til henting, eller reserver bord.
+        </p>
+      </section>
+
+      <section>
+        <h2>Kontakt</h2>
+        <ul>
+          <li>Motzfeldts gate 7<br>0187 Oslo</li>
+          <li><a href="tel:+4798565465">985 65 465</a></li>
+          <li><a href="mailto:safarigrillrestaurant@gmail.com">safarigrillrestaurant@gmail.com</a></li>
+          <li>
+            <a href="https://www.instagram.com/safarirestaurant.oslo/"
+               rel="noopener">@safarirestaurant.oslo</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="apningstider-bunn">Åpningstider</h2>
+        <table class="apningstider" aria-labelledby="apningstider-bunn">
+          <tbody>
+            <tr><th scope="row">Mandag–fredag</th> <td>15.00–22.00</td></tr>
+            <tr><th scope="row">Lørdag–søndag</th> <td>13.00–23.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <p class="bunnfelt__bunn">
+      © 2026 Safari Grill Restaurant.
+      Nettstedet er utviklet som studentprosjekt i WEB1100 ved
+      Universitetet i Sørøst-Norge. Ingen bestillinger eller betalinger er ekte.
+    </p>
+
+  </div>
+</footer>
+
+    <script src="js/bekreftelse.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Betaling – Restaurant</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/hovedmeny.js" defer></script>
+  <script src="js/kurv-hjelp.js"></script>
+</head>
+<body>
+  <a class="hoppelenke" href="#hovedinnhold">Hopp til hovedinnhold</a>
+
+  <!-- ===== TOPPFELT - identisk på alle sider ===================== -->
+<header class="toppfelt">
+  <div class="beholder toppfelt__innhold">
+
+    <a class="logo" href="home.html">Safari <span>Grill</span></a>
+
+    <button class="menyknapp" type="button"
+            aria-expanded="false" aria-controls="hovedmeny">
+      <span class="menyknapp__strek" aria-hidden="true"></span>
+      Meny
+    </button>
+
+    <nav class="hovedmeny" id="hovedmeny" aria-label="Hovedmeny">
+      <ul>
+        <li><a href="home.html">Forside</a></li>
+        <li><a href="meny.html">Meny</a></li>
+        <li><a href="reservasjon.html">Bestill bord</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li>
+          <a class="kurv" href="kurv.html">
+            Kurv
+            <span class="kurv__antall" id="kurvteller">0</span>
+            <span class="kun-skjermleser">varer i handlekurven</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+  <div id="statusvarsel" class="skjult-fra-syn" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="hovedinnhold" class="kb-side" tabindex="-1">
+    <h1>Betaling</h1>
+    <p>Felt merket med <span aria-hidden="true">*</span><span class="skjult-fra-syn">stjerne</span> må fylles ut.</p>
+
+    <!-- Feiloppsummering: får fokus ved feil, med lenker til feltene -->
+    <div id="feiloppsummering" class="feiloppsummering" role="alert" tabindex="-1" hidden>
+      <h2 id="feil-tittel">Skjemaet har feil</h2>
+      <ul id="feil-liste"></ul>
+    </div>
+
+    <form id="betalingsskjema" class="kb-skjema" novalidate>
+
+      <fieldset>
+        <legend>Kontaktinformasjon</legend>
+        <div class="felt">
+          <label for="navn">Fullt navn <span aria-hidden="true">*</span></label>
+          <input type="text" id="navn" name="navn" autocomplete="name" required aria-describedby="feil-navn">
+          <div id="feil-navn" class="feilmelding"></div>
+        </div>
+        <div class="felt">
+          <label for="epost">E-postadresse <span aria-hidden="true">*</span></label>
+          <input type="email" id="epost" name="epost" autocomplete="email" required aria-describedby="feil-epost">
+          <div id="feil-epost" class="feilmelding"></div>
+        </div>
+        <div class="felt">
+          <label for="telefon">Mobilnummer <span aria-hidden="true">*</span></label>
+          <span id="hjelp-telefon" class="hjelp">8 siffer, for eksempel 91234567</span>
+          <input type="tel" id="telefon" name="telefon" autocomplete="tel-national" inputmode="numeric" required
+                 aria-describedby="hjelp-telefon feil-telefon">
+          <div id="feil-telefon" class="feilmelding"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Levering</legend>
+        <div class="valg">
+          <input type="radio" id="lev-henting" name="levering" value="henting" checked>
+          <label for="lev-henting">Hent i restauranten (gratis)</label>
+        </div>
+        <div class="valg">
+          <input type="radio" id="lev-hjem" name="levering" value="levering">
+          <label for="lev-hjem">Levering hjem (49 kr)</label>
+        </div>
+
+        <div id="adressefelt" hidden>
+          <div class="felt">
+            <label for="adresse">Gateadresse <span aria-hidden="true">*</span></label>
+            <input type="text" id="adresse" name="adresse" autocomplete="street-address" aria-describedby="feil-adresse">
+            <div id="feil-adresse" class="feilmelding"></div>
+          </div>
+          <div class="felt-rad">
+            <div class="felt">
+              <label for="postnummer">Postnummer <span aria-hidden="true">*</span></label>
+              <input type="text" id="postnummer" name="postnummer" autocomplete="postal-code" inputmode="numeric"
+                     maxlength="4" aria-describedby="feil-postnummer">
+              <div id="feil-postnummer" class="feilmelding"></div>
+            </div>
+            <div class="felt">
+              <label for="poststed">Poststed <span aria-hidden="true">*</span></label>
+              <input type="text" id="poststed" name="poststed" autocomplete="address-level2" aria-describedby="feil-poststed">
+              <div id="feil-poststed" class="feilmelding"></div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Betalingsmåte</legend>
+        <div class="valg">
+          <input type="radio" id="bet-kort" name="betaling" value="kort" checked>
+          <label for="bet-kort">Bankkort</label>
+        </div>
+        <div class="valg">
+          <input type="radio" id="bet-vipps" name="betaling" value="vipps">
+          <label for="bet-vipps">Vipps</label>
+        </div>
+
+        <div id="kortfelt">
+          <div class="felt">
+            <label for="kortnummer">Kortnummer <span aria-hidden="true">*</span></label>
+            <input type="text" id="kortnummer" name="kortnummer" autocomplete="cc-number" inputmode="numeric"
+                   maxlength="23" aria-describedby="feil-kortnummer">
+            <div id="feil-kortnummer" class="feilmelding"></div>
+          </div>
+          <div class="felt-rad">
+            <div class="felt">
+              <label for="utloep">Utløpsdato <span aria-hidden="true">*</span></label>
+              <span id="hjelp-utloep" class="hjelp">Format MM/ÅÅ</span>
+              <input type="text" id="utloep" name="utloep" autocomplete="cc-exp" inputmode="numeric" maxlength="5"
+                     aria-describedby="hjelp-utloep feil-utloep">
+              <div id="feil-utloep" class="feilmelding"></div>
+            </div>
+            <div class="felt">
+              <label for="cvc">Sikkerhetskode (CVC) <span aria-hidden="true">*</span></label>
+              <input type="text" id="cvc" name="cvc" autocomplete="cc-csc" inputmode="numeric" maxlength="3"
+                     aria-describedby="feil-cvc">
+              <div id="feil-cvc" class="feilmelding"></div>
+            </div>
+          </div>
+          <p class="hjelp">Dette er en skoleoppgave. Ikke bruk ekte kortnummer. Kortopplysninger lagres ikke.</p>
+        </div>
+
+        <div id="vippsfelt" hidden>
+          <p>Du får en betalingsforespørsel i Vipps på mobilnummeret du oppga over.</p>
+        </div>
+      </fieldset>
+
+      <section class="kb-oppsummering" aria-labelledby="oppsummering-tittel">
+        <h2 id="oppsummering-tittel">Oppsummering</h2>
+        <dl>
+          <dt>Varer (<span id="ops-antall">0</span>)</dt><dd id="ops-varer">0 kr</dd>
+          <dt>Levering</dt><dd id="ops-levering">0 kr</dd>
+          <dt class="total">Totalt</dt><dd id="ops-total" class="total">0 kr</dd>
+        </dl>
+      </section>
+
+      <div class="kb-handlinger">
+        <button type="submit" class="kb-knapp">Betal og bestill</button>
+        <a class="kb-knapp sekundaer" href="kurv.html">Tilbake til kurven</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- ===== BUNNFELT - identisk på alle sider ===================== -->
+<footer class="bunnfelt">
+  <div class="beholder">
+
+    <div class="bunnfelt__rutenett">
+
+      <section>
+        <h2>Safari Grill Restaurant</h2>
+        <p>
+          Afrikansk grillmat i Oslo. Spis hos oss, bestill takeaway
+          til henting, eller reserver bord.
+        </p>
+      </section>
+
+      <section>
+        <h2>Kontakt</h2>
+        <ul>
+          <li>Motzfeldts gate 7<br>0187 Oslo</li>
+          <li><a href="tel:+4798565465">985 65 465</a></li>
+          <li><a href="mailto:safarigrillrestaurant@gmail.com">safarigrillrestaurant@gmail.com</a></li>
+          <li>
+            <a href="https://www.instagram.com/safarirestaurant.oslo/"
+               rel="noopener">@safarirestaurant.oslo</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="apningstider-bunn">Åpningstider</h2>
+        <table class="apningstider" aria-labelledby="apningstider-bunn">
+          <tbody>
+            <tr><th scope="row">Mandag–fredag</th> <td>15.00–22.00</td></tr>
+            <tr><th scope="row">Lørdag–søndag</th> <td>13.00–23.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <p class="bunnfelt__bunn">
+      © 2026 Safari Grill Restaurant.
+      Nettstedet er utviklet som studentprosjekt i WEB1100 ved
+      Universitetet i Sørøst-Norge. Ingen bestillinger eller betalinger er ekte.
+    </p>
+
+  </div>
+</footer>
+
+    <script src="js/betaling.js"></script>
+</body>
+</html>
